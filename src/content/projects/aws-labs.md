@@ -4,7 +4,8 @@ summary: "The same small web app deployed three ways — EC2, containers on ECS,
 kind: personal
 period: "Learning labs"
 status: "Hands-on"
-order: 5
+featured: true
+order: 9
 stack: ["EC2", "ECS", "Docker", "Lambda", "API Gateway", "DynamoDB", "S3", "Flask", "CloudFormation"]
 metrics:
   - { label: "Deployment models", value: "3" }

@@ -1,69 +1,189 @@
 ---
 import Base from '../layouts/Base.astro';
-import { experience, education, certifications, impact, yearsOfExperience } from '../data/profile';
+import {
+  profile,
+  experience,
+  education,
+  earnedCertifications,
+  roadmapCertifications,
+  impact,
+  capabilities,
+  skills,
+  yearsOfExperience,
+} from '../data/profile';
+
+const years = yearsOfExperience();
+const matrix = skills.filter((g) => ['Languages', 'Orchestration & transformation', 'Streaming & ingestion', 'Storage & warehousing', 'Cloud & platform', 'BI & analytics'].includes(g.group));
 ---
 
-<Base title="Experience" description="Career history across TELUS Health, Data Sciences Inc. and the Dahdaleh Institute — cloud data platforms, streaming ETL and analytics.">
+<Base title="Experience" description="Career history across TELUS Health, Data Sciences Inc. and the Dahdaleh Institute — cloud data platforms, streaming ETL, cost optimisation and analytics, with measurable results.">
   <section class="container-page pt-14">
     <p class="eyebrow">Experience</p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight">{yearsOfExperience()}+ years of production data engineering</h1>
-    <p class="mt-4 max-w-2xl text-lg text-ink-dim">Healthcare, research and analytics — with a steady pattern: modernise the pipeline, model the data properly, make it observable, hand the business something it can trust.</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">{years}+ years of production data engineering</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-dim">
+      Healthcare, research and analytics — with a steady pattern: modernise the pipeline, model the data properly, make it
+      observable, keep the cost honest, and hand the business something it can trust. Currently leading delivery at
+      {experience[0].org}.
+    </p>
 
-    <ol class="mt-12 space-y-8">
+    <!-- Results strip -->
+    <dl class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4">
+      {
+        impact.map((i) => (
+          <div class="card p-5">
+            <dt class="font-mono text-3xl font-semibold text-accent">{i.value}</dt>
+            <dd class="mt-1 text-sm font-medium text-ink">{i.label}</dd>
+            <dd class="mt-1 text-xs leading-relaxed text-ink-faint">{i.detail}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <!-- Strength tags -->
+    <div class="mt-10">
+      <p class="eyebrow">Where I add the most value</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {capabilities.map((c) => <li class="chip">{c.title}</li>)}
+      </ul>
+    </div>
+
+    <!-- Roles -->
+    <ol class="relative mt-14 space-y-8 border-l border-line-strong pl-6 sm:pl-8">
       {
         experience.map((r) => (
-          <li class="card p-6 sm:p-8">
-            <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-              <div>
-                <h2 class="text-2xl font-semibold tracking-tight">{r.org}</h2>
-                <p class="text-accent">{r.title}</p>
+          <li class="relative">
+            <span
+              class:list={[
+                'absolute -left-[1.95rem] top-8 h-3.5 w-3.5 rounded-full border-2 border-base sm:-left-[2.45rem]',
+                r.current ? 'bg-accent' : 'bg-line-strong',
+              ]}
+            />
+            <article class="card p-6 sm:p-8">
+              <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                <div>
+                  <h2 class="text-2xl font-semibold tracking-tight">{r.org}</h2>
+                  <p class="text-accent">{r.title}</p>
+                </div>
+                <p class="font-mono text-sm text-ink-faint">
+                  {r.period} · {r.location}
+                </p>
               </div>
-              <p class="font-mono text-sm text-ink-faint">{r.period} · {r.location}</p>
-            </div>
-            <p class="mt-4 text-ink-dim leading-relaxed">{r.summary}</p>
-            <ul class="mt-5 space-y-2.5">
-              {r.bullets.map((b) => (
-                <li class="flex gap-3 text-sm leading-relaxed text-ink-dim">
-                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"></span><span>{b}</span>
-                </li>
-              ))}
-            </ul>
-            <ul class="mt-6 flex flex-wrap gap-1.5">{r.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+              <p class="mt-4 leading-relaxed text-ink-dim">{r.summary}</p>
+
+              <dl class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {
+                  r.highlights.map((h) => (
+                    <div class="rounded-lg border border-line bg-base/50 px-3 py-3">
+                      <dt class="font-mono text-2xl font-semibold text-accent">{h.value}</dt>
+                      <dd class="mt-0.5 text-xs leading-snug text-ink-dim">{h.label}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+
+              <h3 class="mt-7 font-mono text-xs uppercase tracking-[0.15em] text-ink-faint">Key achievements</h3>
+              <ul class="mt-3 space-y-2.5">
+                {
+                  r.bullets.map((b) => (
+                    <li class="flex gap-3 text-sm leading-relaxed text-ink-dim">
+                      <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span>{b}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+
+              {
+                r.scope && (
+                  <>
+                    <h3 class="mt-7 font-mono text-xs uppercase tracking-[0.15em] text-ink-faint">Scope &amp; responsibilities</h3>
+                    <ul class="mt-3 grid gap-2 sm:grid-cols-2">
+                      {r.scope.map((s) => (
+                        <li class="rounded-lg border border-line px-3 py-2 text-sm leading-snug text-ink-dim">{s}</li>
+                      ))}
+                    </ul>
+                  </>
+                )
+              }
+
+              <h3 class="mt-7 font-mono text-xs uppercase tracking-[0.15em] text-ink-faint">Stack</h3>
+              <ul class="mt-3 flex flex-wrap gap-1.5">{r.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+              {
+                r.current && (
+                  <p class="mt-6 text-sm">
+                    <a class="text-accent hover:underline" href="/projects/">See the related case studies →</a>
+                  </p>
+                )
+              }
+            </article>
           </li>
         ))
       }
     </ol>
 
+    <!-- Skills matrix -->
+    <h2 class="section-title mt-20">Technical depth</h2>
+    <p class="mt-2 max-w-2xl text-sm text-ink-dim">The tools behind the results above, grouped the way a platform is built. <a href="/about/#toolbox">Full toolbox →</a></p>
+    <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        matrix.map((g) => (
+          <div class="card p-5">
+            <h3 class="font-mono text-sm font-semibold text-accent">{g.group}</h3>
+            <ul class="mt-3 flex flex-wrap gap-1.5">{g.items.map((i) => <li class="chip">{i}</li>)}</ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <!-- Education + certifications -->
     <div class="mt-16 grid gap-5 md:grid-cols-2">
       <div class="card p-6">
         <p class="eyebrow">Education</p>
         <ul class="mt-4 space-y-4">
-          {education.map((e) => (
-            <li>
-              <p class="font-medium">{e.degree}</p>
-              <p class="text-sm text-ink-dim">{e.school} · {e.place}</p>
-              <p class="font-mono text-xs text-ink-faint">{e.period}</p>
-            </li>
-          ))}
+          {
+            education.map((e) => (
+              <li>
+                <p class="font-medium">{e.degree}</p>
+                <p class="text-sm text-ink-dim">{e.school} · {e.place}</p>
+                <p class="font-mono text-xs text-ink-faint">{e.period}</p>
+              </li>
+            ))
+          }
         </ul>
       </div>
       <div class="card p-6">
         <p class="eyebrow">Certifications</p>
         <ul class="mt-4 space-y-4">
-          {certifications.map((c) => (
-            <li>
-              <p class="font-medium">{c.name}</p>
-              <p class="font-mono text-xs text-ink-faint">{c.level}</p>
-            </li>
-          ))}
+          {
+            earnedCertifications.map((c) => (
+              <li>
+                <p class="font-medium">{c.name}</p>
+                <p class="font-mono text-xs text-ink-faint">{c.level} · {c.issuer}</p>
+                {c.why && <p class="mt-0.5 text-xs text-ink-dim">{c.why}</p>}
+              </li>
+            ))
+          }
         </ul>
-        <p class="eyebrow mt-8">Headline results</p>
-        <ul class="mt-3 space-y-1 text-sm text-ink-dim">
-          {impact.slice(0, 3).map((i) => <li><span class="font-mono text-accent">{i.value}</span> {i.label}</li>)}
+        <p class="eyebrow mt-8">Learning roadmap</p>
+        <ul class="mt-3 space-y-2 text-sm text-ink-dim">
+          {
+            roadmapCertifications.map((c) => (
+              <li>
+                {c.name} <span class="font-mono text-xs text-ink-faint">· {c.level}</span>
+              </li>
+            ))
+          }
         </ul>
+        <p class="mt-3 text-xs text-ink-faint">Planned next — not yet earned.</p>
       </div>
     </div>
 
-    <p class="mt-10 text-center"><a class="btn" href="/resume/">Printable résumé →</a></p>
+    <div class="mt-14 card flex flex-wrap items-center justify-between gap-4 p-6">
+      <p class="max-w-xl text-ink-dim">Want the one-page version, or to talk about a role? Take the résumé or get in touch.</p>
+      <div class="flex flex-wrap gap-3">
+        <a class="btn" href="/resume/">Printable résumé →</a>
+        <a class="btn btn-primary" href="/contact/">Contact {profile.shortName}</a>
+      </div>
+    </div>
   </section>
 </Base>

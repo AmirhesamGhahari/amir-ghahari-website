@@ -1,40 +1,85 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, leadership, skills, yearsOfExperience, education, certifications } from '../data/profile';
+import {
+  profile,
+  leadership,
+  skills,
+  principles,
+  capabilities,
+  yearsOfExperience,
+  education,
+  earnedCertifications,
+  roadmapCertifications,
+  experience,
+} from '../data/profile';
 const years = yearsOfExperience();
+const facts = [
+  { k: 'Role', v: `${profile.headline}` },
+  { k: 'Currently', v: `Senior Data Engineer, ${experience[0].org}` },
+  { k: 'Experience', v: `${years}+ years in production data` },
+  { k: 'Based in', v: `${profile.location}` },
+  { k: 'Cloud', v: 'AWS — Solutions Architect & Data Engineer (Associate)' },
+  { k: 'Focus', v: 'Batch + real-time platforms, modelling, governance, cost' },
+];
 ---
 
-<Base title="About" description="Amirhesam Ghahari — data engineering team lead and data solutions engineer. How I work, what I lead, and the toolbox I use.">
+<Base title="About" description="Amirhesam Ghahari — data engineering team lead and data solutions engineer in Toronto. How I work, what I lead, my principles and the toolbox I use.">
   <section class="container-page pt-14">
-    <div class="grid items-center gap-10 md:grid-cols-[260px_1fr]">
+    <div class="grid items-center gap-10 md:grid-cols-[280px_1fr]">
       <picture>
         <source srcset="/amir.webp" type="image/webp" />
         <img
           src="/amir.jpg"
           alt="Portrait of Amirhesam Ghahari"
-          width="640"
-          height="640"
+          width="800"
+          height="800"
           loading="eager"
-          class="aspect-square w-full max-w-[260px] rounded-2xl border border-line-strong object-cover"
+          class="aspect-square w-full max-w-[280px] rounded-2xl border border-line-strong object-cover"
         />
       </picture>
       <div>
         <p class="eyebrow">About</p>
-        <h1 class="mt-2 text-4xl font-bold tracking-tight">I make data dependable.</h1>
+        <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">I make data dependable.</h1>
+        <p class="mt-3 text-xl font-medium text-accent">{profile.headline} <span class="text-ink-faint">&amp;</span> {profile.headline2}</p>
         <p class="mt-4 text-lg leading-relaxed text-ink-dim">
-          I'm a {profile.headline.toLowerCase()} and data solutions engineer based in {profile.location}. For {years}+ years I've
-          designed cloud-native data platforms across healthcare, research and analytics — and I'm now doing more of the
-          leading: setting direction, raising the bar in review and keeping delivery calm.
+          For {years}+ years I've designed and run cloud-native data platforms across healthcare, research and analytics.
+          Today I lead delivery at {experience[0].org} — setting technical direction, raising the bar in review and keeping
+          pipelines calm in production.
         </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="/contact/" class="btn btn-primary">Get in touch →</a>
+          <a href="/resume/" class="btn">Résumé</a>
+          <a href={profile.linkedin} class="btn" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
     </div>
+
+    <!-- At a glance -->
+    <dl class="mt-12 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+      {
+        facts.map((f) => (
+          <div class="bg-surface p-4">
+            <dt class="font-mono text-[0.68rem] uppercase tracking-wider text-ink-faint">{f.k}</dt>
+            <dd class="mt-1 text-sm text-ink">{f.v}</dd>
+          </div>
+        ))
+      }
+    </dl>
 
     <div class="prose-site prose prose-lg mt-14 max-w-3xl">
       <h2>The short version</h2>
       <p>
         I work in the gap between the engineering teams that <em>generate</em> data and the analysts, researchers and
-        clinicians who <em>depend</em> on it. That position taught me that the hard part is rarely a single tool — it's agreeing on
-        contracts, modelling the business honestly and operating pipelines so they stay boring.
+        clinicians who <em>depend</em> on it. That position taught me that the hard part is rarely a single tool — it's agreeing
+        on contracts, modelling the business honestly and operating pipelines so they stay boring.
+      </p>
+      <h2>My path</h2>
+      <p>
+        I started in research data engineering at the Dahdaleh Institute, building a climate-and-health decision-support
+        system. I then moved to Data Sciences Inc. for time-critical political analytics on cost-efficient AWS pipelines, and
+        since 2022 I've been at TELUS Health, modernising batch ETL into real-time pipelines, building layered lake and warehouse
+        architectures and leading the team's engineering standards. My background in industrial and systems engineering shapes
+        how I think: platforms are systems, and systems are measured on reliability, throughput and cost.
       </p>
       <h2>What I build</h2>
       <ul>
@@ -42,7 +87,7 @@ const years = yearsOfExperience();
         <li>Batch and real-time integrations across distributed, event-driven systems.</li>
         <li>Layered dimensional and star-schema models that analysts can use without a guide.</li>
         <li>APIs and serverless services for real-time ingestion and processing.</li>
-        <li>Governance, data-quality and monitoring frameworks.</li>
+        <li>Governance, data-quality, observability and cost-control frameworks.</li>
       </ul>
       <h2>Beyond the day job</h2>
       <p>
@@ -59,6 +104,31 @@ const years = yearsOfExperience();
           <li class="card p-6">
             <h3 class="font-semibold text-ink">{l.title}</h3>
             <p class="mt-2 text-sm leading-relaxed text-ink-dim">{l.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="section-title mt-16">Engineering principles</h2>
+    <ol class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {
+        principles.map((p, i) => (
+          <li class="card p-5">
+            <span class="font-mono text-xs text-accent">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="mt-1 font-semibold text-ink">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-dim">{p.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <h2 class="section-title mt-16">Areas of expertise</h2>
+    <ul class="mt-6 grid gap-5 md:grid-cols-2">
+      {
+        capabilities.map((c) => (
+          <li class="card p-5">
+            <h3 class="font-semibold text-ink">{c.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-dim">{c.body}</p>
           </li>
         ))
       }
@@ -87,9 +157,19 @@ const years = yearsOfExperience();
       <div class="card p-6">
         <p class="eyebrow">Certifications</p>
         <ul class="mt-4 space-y-3 text-sm">
-          {certifications.map((c) => <li><span class="font-medium text-ink">{c.name}</span><br /><span class="text-ink-dim">{c.level}</span></li>)}
+          {earnedCertifications.map((c) => <li><span class="font-medium text-ink">{c.name}</span><br /><span class="text-ink-dim">{c.level} · {c.issuer}</span></li>)}
         </ul>
+        <p class="eyebrow mt-6">Learning roadmap</p>
+        <ul class="mt-3 flex flex-wrap gap-1.5">
+          {roadmapCertifications.map((c) => <li class="chip">{c.name} · {c.level}</li>)}
+        </ul>
+        <p class="mt-2 text-xs text-ink-faint">Planned next — not yet earned.</p>
       </div>
+    </div>
+
+    <div class="mt-14 card flex flex-wrap items-center justify-between gap-4 p-6">
+      <p class="max-w-xl text-ink-dim">Hiring for a data engineering lead or scoping a platform? I'm happy to talk architecture, team and trade-offs.</p>
+      <a href="/contact/" class="btn btn-primary">Get in touch →</a>
     </div>
   </section>
 </Base>

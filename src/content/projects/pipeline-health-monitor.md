@@ -4,7 +4,8 @@ summary: "A lightweight observability product concept: check whether pipelines a
 kind: personal
 period: "2026"
 status: "Early stage"
-order: 7
+featured: false
+order: 11
 stack: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Docker Compose"]
 metrics:
   - { label: "Checks", value: "freshness · volume · schema" }

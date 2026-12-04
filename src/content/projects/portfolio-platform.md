@@ -5,7 +5,7 @@ kind: personal
 period: "2026"
 status: "Launching"
 featured: true
-order: 6
+order: 10
 stack: ["Astro", "Tailwind CSS", "CloudFormation", "S3", "CloudFront", "ACM", "Route 53", "CodePipeline", "CodeBuild"]
 metrics:
   - { label: "Origin", value: "private S3 + OAC" }

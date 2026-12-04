@@ -6,19 +6,30 @@ import ProjectCard from '../../components/ProjectCard.astro';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const work = all.filter((p) => p.data.kind === 'work');
 const personal = all.filter((p) => p.data.kind === 'personal');
+const tech = [...new Set(all.flatMap((p) => p.data.stack))].length;
 ---
 
-<Base title="Projects" description="Case studies: healthcare data platform, real-time ETL modernisation, a config-driven ticket market pipeline, a deal-intelligence platform and AWS labs.">
+<Base title="Projects" description="Case studies: real-time event pipelines, healthcare data platform, Ruby-to-Python migration, AWS cost optimisation, Metabase Git sync, plus personal builds like a config-driven ticket pipeline and a deal-intelligence platform.">
   <section class="container-page pt-14">
     <p class="eyebrow">Projects</p>
-    <h1 class="mt-2 text-4xl font-bold tracking-tight">Case studies</h1>
-    <p class="mt-4 max-w-2xl text-lg text-ink-dim">Professional platforms I've led, and personal builds where I test ideas end to end — from scraper to dbt to API to infrastructure as code.</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight sm:text-5xl">Case studies</h1>
+    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-ink-dim">
+      Professional platforms I've led, and personal builds where I test ideas end to end — from scraper to dbt to API to
+      infrastructure as code.
+    </p>
+    <ul class="mt-6 flex flex-wrap gap-2 font-mono text-xs text-ink-dim" aria-label="Portfolio summary">
+      <li class="chip">{all.length} case studies</li>
+      <li class="chip">{work.length} professional</li>
+      <li class="chip">{personal.length} personal builds</li>
+      <li class="chip">{tech}+ technologies</li>
+    </ul>
 
-    <h2 class="section-title mt-12">Personal builds</h2>
-    <div class="mt-6 grid gap-5 md:grid-cols-2">{personal.map((p) => <ProjectCard project={p} />)}</div>
-
-    <h2 class="section-title mt-16">Professional work</h2>
+    <h2 class="section-title mt-12">Professional work</h2>
     <p class="mt-2 text-sm text-ink-faint">Described at a high level; internal details are confidential.</p>
-    <div class="mt-6 grid gap-5 md:grid-cols-2">{work.map((p) => <ProjectCard project={p} />)}</div>
+    <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{work.map((p) => <ProjectCard project={p} />)}</div>
+
+    <h2 class="section-title mt-16">Personal builds</h2>
+    <p class="mt-2 text-sm text-ink-faint">Open learning projects — built end to end, with real cloud infrastructure.</p>
+    <div class="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">{personal.map((p) => <ProjectCard project={p} />)}</div>
   </section>
 </Base>

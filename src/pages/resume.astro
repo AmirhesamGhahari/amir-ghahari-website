@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { profile, experience, education, certifications, skills, yearsOfExperience } from '../data/profile';
+import { profile, experience, education, earnedCertifications, skills, yearsOfExperience } from '../data/profile';
 const years = yearsOfExperience();
 ---
 
@@ -70,7 +70,7 @@ const years = yearsOfExperience();
         <section>
           <h3 class="font-mono text-xs uppercase tracking-[0.15em] text-accent">Certifications</h3>
           <ul class="mt-3 space-y-2 text-sm text-ink-dim">
-            {certifications.map((c) => <li><span class="font-medium text-ink">{c.name}</span> — {c.level}</li>)}
+            {earnedCertifications.map((c) => <li><span class="font-medium text-ink">{c.name}</span> — {c.level}</li>)}
           </ul>
         </section>
       </div>

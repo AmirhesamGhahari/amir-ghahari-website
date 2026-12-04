@@ -4,8 +4,8 @@ summary: "Migrated legacy batch ETL to event-driven, serverless streaming with A
 kind: work
 period: "2022 – present"
 status: "TELUS Health"
-featured: true
-order: 4
+featured: false
+order: 8
 stack: ["AWS DMS", "Kinesis Data Streams", "Lambda", "Docker", "CI/CD", "CloudWatch", "Python"]
 metrics:
   - { label: "Data latency", value: "−80%" }
