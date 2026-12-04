@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, leadership, skills, yearsOfExperience, education, certifications } from '../data/profile';
+const years = yearsOfExperience();
+---
+
+<Base title="About" description="Amirhesam Ghahari — data engineering team lead and data solutions engineer. How I work, what I lead, and the toolbox I use.">
+  <section class="container-page pt-14">
+    <div class="grid items-center gap-10 md:grid-cols-[260px_1fr]">
+      <picture>
+        <source srcset="/amir.webp" type="image/webp" />
+        <img
+          src="/amir.jpg"
+          alt="Portrait of Amirhesam Ghahari"
+          width="640"
+          height="640"
+          loading="eager"
+          class="aspect-square w-full max-w-[260px] rounded-2xl border border-line-strong object-cover"
+        />
+      </picture>
+      <div>
+        <p class="eyebrow">About</p>
+        <h1 class="mt-2 text-4xl font-bold tracking-tight">I make data dependable.</h1>
+        <p class="mt-4 text-lg leading-relaxed text-ink-dim">
+          I'm a {profile.headline.toLowerCase()} and data solutions engineer based in {profile.location}. For {years}+ years I've
+          designed cloud-native data platforms across healthcare, research and analytics — and I'm now doing more of the
+          leading: setting direction, raising the bar in review and keeping delivery calm.
+        </p>
+      </div>
+    </div>
+
+    <div class="prose-site prose prose-lg mt-14 max-w-3xl">
+      <h2>The short version</h2>
+      <p>
+        I work in the gap between the engineering teams that <em>generate</em> data and the analysts, researchers and
+        clinicians who <em>depend</em> on it. That position taught me that the hard part is rarely a single tool — it's agreeing on
+        contracts, modelling the business honestly and operating pipelines so they stay boring.
+      </p>
+      <h2>What I build</h2>
+      <ul>
+        <li>Centralised data lakes and warehouses that become the single source of truth.</li>
+        <li>Batch and real-time integrations across distributed, event-driven systems.</li>
+        <li>Layered dimensional and star-schema models that analysts can use without a guide.</li>
+        <li>APIs and serverless services for real-time ingestion and processing.</li>
+        <li>Governance, data-quality and monitoring frameworks.</li>
+      </ul>
+      <h2>Beyond the day job</h2>
+      <p>
+        I keep personal cloud laboratories to prototype and learn in public: a config-driven ticket-market pipeline, a
+        deal-intelligence platform with dbt, an API contract and a serverless frontend, plus hands-on AWS labs. See the
+        <a href="/projects/">projects</a> and the <a href="/notes/">notes</a> I write while building them.
+      </p>
+    </div>
+
+    <h2 class="section-title mt-16">How I lead</h2>
+    <ul class="mt-6 grid gap-5 md:grid-cols-2">
+      {
+        leadership.map((l) => (
+          <li class="card p-6">
+            <h3 class="font-semibold text-ink">{l.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-dim">{l.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="section-title mt-16" id="toolbox">Toolbox</h2>
+    <div class="mt-6 grid gap-5 md:grid-cols-2">
+      {
+        skills.map((g) => (
+          <div class="card p-6">
+            <h3 class="font-mono text-sm font-semibold text-accent">{g.group}</h3>
+            <p class="mt-1 text-xs text-ink-faint">{g.blurb}</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">{g.items.map((i) => <li class="chip">{i}</li>)}</ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-16 grid gap-5 md:grid-cols-2">
+      <div class="card p-6">
+        <p class="eyebrow">Education</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          {education.map((e) => <li><span class="font-medium text-ink">{e.degree}</span><br /><span class="text-ink-dim">{e.school} · {e.period}</span></li>)}
+        </ul>
+      </div>
+      <div class="card p-6">
+        <p class="eyebrow">Certifications</p>
+        <ul class="mt-4 space-y-3 text-sm">
+          {certifications.map((c) => <li><span class="font-medium text-ink">{c.name}</span><br /><span class="text-ink-dim">{c.level}</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>

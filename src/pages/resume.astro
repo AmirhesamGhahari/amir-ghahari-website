@@ -1,0 +1,79 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile, experience, education, certifications, skills, yearsOfExperience } from '../data/profile';
+const years = yearsOfExperience();
+---
+
+<Base title="Résumé" description="Résumé of Amirhesam Ghahari — data engineering team lead and data solutions engineer.">
+  <section class="container-page pt-12">
+    <div class="no-print mb-6 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <p class="eyebrow">Résumé</p>
+        <h1 class="mt-1 text-3xl font-bold tracking-tight">Printable résumé</h1>
+      </div>
+      <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <article class="print-sheet card p-8 sm:p-12">
+      <header class="border-b border-line pb-6">
+        <h2 class="text-3xl font-bold tracking-tight">{profile.name}</h2>
+        <p class="mt-1 text-lg text-accent">{profile.headline} &amp; {profile.headline2}</p>
+        <p class="mt-3 font-mono text-xs text-ink-dim">
+          {profile.location} · <a href={profile.site}>amir-ghahari.ca</a> ·
+          <a href={profile.linkedin}>linkedin.com/in/amirhesam-ghahari</a> ·
+          <a href={profile.github}>github.com/AmirhesamGhahari</a>
+        </p>
+      </header>
+
+      <section class="mt-6">
+        <h3 class="font-mono text-xs uppercase tracking-[0.15em] text-accent">Summary</h3>
+        <p class="mt-2 text-sm leading-relaxed text-ink-dim">
+          {profile.name} is a {profile.headline.toLowerCase()} with {years}+ years designing, building and operating
+          cloud-native data platforms on AWS. Skilled in Python, SQL, dbt, Airflow, Spark, Kafka/Kinesis, dimensional modelling,
+          and CI/CD with Docker, Kubernetes and infrastructure as code. Certified AWS Solutions Architect and Data Engineer (Associate).
+        </p>
+      </section>
+
+      <section class="mt-6">
+        <h3 class="font-mono text-xs uppercase tracking-[0.15em] text-accent">Experience</h3>
+        <div class="mt-3 space-y-5">
+          {
+            experience.map((r) => (
+              <div class="break-inside-avoid">
+                <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+                  <p class="font-semibold">{r.title} — {r.org}</p>
+                  <p class="font-mono text-xs text-ink-faint">{r.period}</p>
+                </div>
+                <ul class="mt-2 list-disc space-y-1 pl-5 text-sm leading-relaxed text-ink-dim">
+                  {r.bullets.map((b) => <li>{b}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="mt-6">
+        <h3 class="font-mono text-xs uppercase tracking-[0.15em] text-accent">Skills</h3>
+        <dl class="mt-3 space-y-1 text-sm text-ink-dim">
+          {skills.map((g) => <div><dt class="inline font-medium text-ink">{g.group}: </dt><dd class="inline">{g.items.join(', ')}</dd></div>)}
+        </dl>
+      </section>
+
+      <div class="mt-6 grid gap-6 sm:grid-cols-2">
+        <section>
+          <h3 class="font-mono text-xs uppercase tracking-[0.15em] text-accent">Education</h3>
+          <ul class="mt-3 space-y-2 text-sm text-ink-dim">
+            {education.map((e) => <li><span class="font-medium text-ink">{e.degree}</span>, {e.school} ({e.period})</li>)}
+          </ul>
+        </section>
+        <section>
+          <h3 class="font-mono text-xs uppercase tracking-[0.15em] text-accent">Certifications</h3>
+          <ul class="mt-3 space-y-2 text-sm text-ink-dim">
+            {certifications.map((c) => <li><span class="font-medium text-ink">{c.name}</span> — {c.level}</li>)}
+          </ul>
+        </section>
+      </div>
+    </article>
+  </section>
+</Base>

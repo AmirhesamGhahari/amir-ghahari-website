@@ -1,0 +1,28 @@
+version: 0.2
+
+# Runs inside CodeBuild (see infra/03-cicd.yaml). SITE_BUCKET and DISTRIBUTION_ID come from the project's env vars.
+phases:
+  install:
+    runtime-versions:
+      nodejs: 22
+    commands:
+      # Astro 7 needs Node >= 22.23.4; make sure we have the latest 22.x, not the image's older copy.
+      - npm install -g n
+      - n 22
+      - export PATH="/usr/local/bin:$PATH" && hash -r && node --version && npm --version
+      - npm ci
+  build:
+    commands:
+      - npm run build
+  post_build:
+    commands:
+      # 1) Hashed assets: cache for a year.
+      - aws s3 sync dist/ "s3://$SITE_BUCKET/" --delete --exclude "*.html" --exclude "*.xml" --exclude "*.txt" --cache-control "public,max-age=31536000,immutable"
+      # 2) HTML / feeds / robots: always revalidate (we invalidate CloudFront below anyway).
+      - aws s3 sync dist/ "s3://$SITE_BUCKET/" --exclude "*" --include "*.html" --include "*.xml" --include "*.txt" --cache-control "public,max-age=0,must-revalidate"
+      - aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
+
+artifacts:
+  files:
+    - '**/*'
+  base-directory: dist

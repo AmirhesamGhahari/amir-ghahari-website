@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { profile } from '../data/profile';
+---
+
+<Base title="Contact" description="Get in touch with Amirhesam Ghahari — email, LinkedIn, GitHub or book a call.">
+  <section class="container-page pt-14">
+    <p class="eyebrow">Contact</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">Let's talk data.</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-dim">
+      Hiring for a data engineering lead, scoping a platform or just want to compare notes? The fastest way to reach me is email
+      or LinkedIn — I reply within a couple of business days.
+    </p>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <div class="card p-6">
+        <p class="eyebrow">Email</p>
+        <p class="mt-3 font-mono text-lg break-all">
+          <a href="#" data-email="href"><span data-email="text">[enable JavaScript to see the address]</span></a>
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="#" data-email="href" class="btn btn-primary">Write an email</a>
+          <button type="button" class="btn" data-copy-email><span data-label>Copy address</span></button>
+        </div>
+      </div>
+
+      <div class="card p-6">
+        <p class="eyebrow">Elsewhere</p>
+        <ul class="mt-4 space-y-3 font-mono text-sm">
+          <li><a class="text-ink hover:text-accent" href={profile.linkedin} target="_blank" rel="me noopener">LinkedIn <span class="text-ink-faint">/in/amirhesam-ghahari</span></a></li>
+          <li><a class="text-ink hover:text-accent" href={profile.github} target="_blank" rel="me noopener">GitHub <span class="text-ink-faint">/AmirhesamGhahari</span></a></li>
+          <li><a class="text-ink hover:text-accent" href="/resume/">Résumé <span class="text-ink-faint">(print / save as PDF)</span></a></li>
+        </ul>
+        {
+          profile.booking && (
+            <a href={profile.booking} class="btn mt-6" target="_blank" rel="noopener">Book a 30-minute call →</a>
+          )
+        }
+      </div>
+    </div>
+
+    <div class="mt-5 card p-6">
+      <p class="eyebrow">Good conversations to start</p>
+      <ul class="mt-4 grid gap-3 text-sm text-ink-dim sm:grid-cols-2">
+        <li>→ Leading or growing a data engineering team</li>
+        <li>→ Modernising batch ETL to streaming on AWS</li>
+        <li>→ Lakehouse / warehouse design and dbt adoption</li>
+        <li>→ Data quality, governance and observability</li>
+      </ul>
+      <p class="mt-5 font-mono text-xs text-ink-faint">Based in {profile.location} · working hours Eastern Time</p>
+    </div>
+  </section>
+</Base>

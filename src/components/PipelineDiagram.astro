@@ -1,0 +1,40 @@
+---
+// Decorative-but-meaningful architecture diagram: the shape of platform I usually build.
+const stages = [
+  { x: 10, label: 'SOURCES', sub: 'apps · DBs · APIs', color: '#7dd3fc' },
+  { x: 190, label: 'INGEST', sub: 'DMS · Kinesis · Glue', color: '#5eead4' },
+  { x: 370, label: 'LAKE', sub: 'S3 · layered zones', color: '#5eead4' },
+  { x: 550, label: 'MODEL', sub: 'dbt · Airflow · tests', color: '#fbbf24' },
+  { x: 730, label: 'SERVE', sub: 'Athena · Redshift · BI', color: '#a78bfa' },
+];
+---
+
+<figure class="card p-4 sm:p-6 overflow-x-auto">
+  <svg
+    viewBox="0 0 900 190"
+    role="img"
+    aria-label="Data platform flow: sources, ingest, lake, model, serve"
+    class="min-w-[640px] w-full h-auto"
+  >
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0L10 5L0 10z" fill="#6b7a8c"></path>
+      </marker>
+    </defs>
+    {
+      stages.map((s, i) => (
+        <g>
+          <rect x={s.x} y="50" width="160" height="84" rx="10" fill="#0f151d" stroke={s.color} stroke-opacity="0.55"></rect>
+          <text x={s.x + 80} y="86" text-anchor="middle" fill={s.color} font-family="JetBrains Mono Variable, monospace" font-size="15" font-weight="600" letter-spacing="2">{s.label}</text>
+          <text x={s.x + 80} y="110" text-anchor="middle" fill="#9aa8b8" font-family="JetBrains Mono Variable, monospace" font-size="11">{s.sub}</text>
+          {i < stages.length - 1 && (
+            <line x1={s.x + 164} y1="92" x2={stages[i + 1].x - 4} y2="92" stroke="#5eead4" stroke-width="2" class="flow-line" marker-end="url(#arr)"></line>
+          )}
+        </g>
+      ))
+    }
+    <text x="10" y="30" fill="#6b7a8c" font-family="JetBrains Mono Variable, monospace" font-size="11">batch + streaming · idempotent · observable</text>
+    <path d="M450 140 V168 H810 V140" fill="none" stroke="#2b3a4d" stroke-dasharray="3 5"></path>
+    <text x="630" y="184" text-anchor="middle" fill="#6b7a8c" font-family="JetBrains Mono Variable, monospace" font-size="11">governance · lineage · quality checks · CloudWatch alerts</text>
+  </svg>
+</figure>

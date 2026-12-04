@@ -1,0 +1,19 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line no-print">
+  <div class="container-page py-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <div class="font-mono text-xs text-ink-faint leading-relaxed">
+      <p><span class="text-accent">$</span> echo "© {year} {profile.name}"</p>
+      <p>Built with Astro · hosted on AWS (S3 + CloudFront) · {profile.location}</p>
+    </div>
+    <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-sm">
+      <li><a class="text-ink-dim hover:text-accent" href={profile.linkedin} rel="me noopener" target="_blank">LinkedIn</a></li>
+      <li><a class="text-ink-dim hover:text-accent" href={profile.github} rel="me noopener" target="_blank">GitHub</a></li>
+      <li><a class="text-ink-dim hover:text-accent" href="/rss.xml">RSS</a></li>
+      <li><a class="text-ink-dim hover:text-accent" href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</footer>

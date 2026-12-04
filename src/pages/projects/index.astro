@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const work = all.filter((p) => p.data.kind === 'work');
+const personal = all.filter((p) => p.data.kind === 'personal');
+---
+
+<Base title="Projects" description="Case studies: healthcare data platform, real-time ETL modernisation, a config-driven ticket market pipeline, a deal-intelligence platform and AWS labs.">
+  <section class="container-page pt-14">
+    <p class="eyebrow">Projects</p>
+    <h1 class="mt-2 text-4xl font-bold tracking-tight">Case studies</h1>
+    <p class="mt-4 max-w-2xl text-lg text-ink-dim">Professional platforms I've led, and personal builds where I test ideas end to end — from scraper to dbt to API to infrastructure as code.</p>
+
+    <h2 class="section-title mt-12">Personal builds</h2>
+    <div class="mt-6 grid gap-5 md:grid-cols-2">{personal.map((p) => <ProjectCard project={p} />)}</div>
+
+    <h2 class="section-title mt-16">Professional work</h2>
+    <p class="mt-2 text-sm text-ink-faint">Described at a high level; internal details are confidential.</p>
+    <div class="mt-6 grid gap-5 md:grid-cols-2">{work.map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+</Base>

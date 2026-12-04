@@ -1,0 +1,112 @@
+---
+import '../styles/global.css';
+import { profile, nav } from '../data/profile';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = `${profile.name} — ${profile.headline} & ${profile.headline2}. ${profile.tagline}`,
+  image = '/og.png',
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} — ${profile.headline} & ${profile.headline2}`;
+const canonical = new URL(Astro.url.pathname, profile.site).toString();
+const imageUrl = new URL(image, profile.site).toString();
+
+const personLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.site,
+  jobTitle: `${profile.headline} & ${profile.headline2}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Toronto', addressCountry: 'CA' },
+  sameAs: [profile.linkedin, profile.github],
+  knowsAbout: ['Data engineering', 'AWS', 'dbt', 'Apache Airflow', 'Data modelling', 'Streaming data pipelines'],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0a0e14" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.shortName}'s notes`} href="/rss.xml" />
+
+    <meta property="og:type" content={type} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(personLd)} />
+    <slot name="head" />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-accent focus:text-base focus:px-3 focus:py-2 focus:rounded"
+      >Skip to content</a
+    >
+    <Header current={Astro.url.pathname} />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script is:inline define:vars={{ email: profile.email }}>
+      // Assemble mailto links client-side so the address is not plain text in the HTML.
+      document.querySelectorAll('[data-email]').forEach(function (el) {
+        var mode = el.getAttribute('data-email');
+        if (mode === 'href') el.setAttribute('href', 'mailto:' + email);
+        if (mode === 'text') el.textContent = email;
+      });
+      document.querySelectorAll('[data-copy-email]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var label = btn.querySelector('[data-label]');
+          var done = function () {
+            if (!label) return;
+            var old = label.textContent;
+            label.textContent = 'Copied!';
+            setTimeout(function () { label.textContent = old; }, 1600);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(done, done);
+          } else { done(); }
+        });
+      });
+      // Mobile menu
+      var t = document.getElementById('menu-toggle');
+      var m = document.getElementById('mobile-menu');
+      if (t && m) {
+        t.addEventListener('click', function () {
+          var open = m.hasAttribute('hidden');
+          if (open) m.removeAttribute('hidden'); else m.setAttribute('hidden', '');
+          t.setAttribute('aria-expanded', String(open));
+        });
+      }
+    </script>
+  </body>
+</html>
