@@ -8,7 +8,7 @@ featured: true
 order: 4
 stack: ["AWS DMS", "Kinesis Data Streams", "Kinesis Firehose", "Lambda", "SQS", "SNS", "EventBridge", "Step Functions", "S3", "DynamoDB", "CloudWatch", "Python", "Docker", "CI/CD"]
 metrics:
-  - { label: "Data latency (CDC path)", value: "−80%" }
+  - { label: "Data latency (CDC path)", value: "−95%" }
   - { label: "Pattern", value: "Reusable" }
 ---
 
@@ -43,7 +43,7 @@ Reporting and downstream systems were waiting on scheduled batch jobs. Rather th
 
 ## Outcomes
 
-- Data latency reduced by **80%** on the CDC-based path (see the [real-time ETL modernisation](/projects/realtime-etl-modernization/) case study).
+- Data latency reduced by **95%** on the CDC-based path (see the [real-time ETL modernisation](/projects/realtime-etl-modernization/) case study).
 - A shared blueprint that shortens the path from "new data source" to "monitored production pipeline".
 
 Internal system details are confidential; this is a high-level description.

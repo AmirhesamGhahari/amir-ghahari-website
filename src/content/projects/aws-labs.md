@@ -9,7 +9,7 @@ order: 9
 stack: ["EC2", "ECS", "Docker", "Lambda", "API Gateway", "DynamoDB", "S3", "Flask", "CloudFormation"]
 metrics:
   - { label: "Deployment models", value: "3" }
-  - { label: "Certs behind it", value: "SA + Data Eng." }
+  - { label: "Certs behind it", value: "4× AWS certified" }
 repo: "https://github.com/AmirhesamGhahari"
 ---
 

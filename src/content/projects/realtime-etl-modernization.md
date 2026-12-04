@@ -1,6 +1,6 @@
 ---
 title: "Real-Time ETL Modernisation"
-summary: "Migrated legacy batch ETL to event-driven, serverless streaming with AWS DMS, Kinesis and Lambda — cutting data latency by 80% while making operations calmer."
+summary: "Migrated legacy batch ETL to event-driven, serverless streaming with AWS DMS, Kinesis and Lambda — cutting data latency by 95% while making operations calmer."
 kind: work
 period: "2022 – present"
 status: "TELUS Health"
@@ -8,7 +8,7 @@ featured: false
 order: 8
 stack: ["AWS DMS", "Kinesis Data Streams", "Lambda", "Docker", "CI/CD", "CloudWatch", "Python"]
 metrics:
-  - { label: "Data latency", value: "−80%" }
+  - { label: "Data latency", value: "−95%" }
   - { label: "Manual intervention", value: "reduced" }
 ---
 
@@ -31,7 +31,7 @@ Source DBs ──▶ AWS DMS (CDC) ──▶ Kinesis Data Streams ──▶ Lamb
 
 ## Outcomes
 
-- Data latency reduced by **80%**.
+- Data latency reduced by **95%**.
 - Improved processing efficiency and reliability, with less manual intervention.
 
 Internal system details are confidential; this is a high-level description.

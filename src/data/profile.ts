@@ -11,8 +11,6 @@ export const profile = {
   headline: 'Data Engineering Team Lead',
   headline2: 'Data Solutions Engineer',
   location: 'Toronto, Canada',
-  // Short line shown above the hero name.
-  availability: 'Toronto · open to data leadership roles across Canada',
   site: 'https://amir-ghahari.ca',
 
   // The email is assembled in the browser (see Base.astro) so it is not sitting in the HTML for scrapers.
@@ -39,10 +37,10 @@ export const yearsOfExperience = () => {
 };
 
 export const impact = [
-  { value: '80%', label: 'lower data latency', detail: 'Replaced legacy ETL with AWS DMS + Kinesis + Lambda streaming' },
-  { value: '40%', label: 'faster analytics reporting', detail: 'Layered lake/warehouse on Lambda, Athena, RDS and Glue' },
+  { value: '95%', label: 'lower data latency', detail: 'Replaced legacy ETL with AWS DMS + Kinesis + Lambda streaming' },
+  { value: '60%', label: 'faster analytics reporting', detail: 'Layered lake/warehouse on Lambda, Athena, RDS and Glue' },
   { value: '50%', label: 'better data accessibility', detail: 'dbt + Airflow dimensional / star-schema models' },
-  { value: '2×', label: 'AWS certified', detail: 'Solutions Architect and Data Engineer — Associate' },
+  { value: '4×', label: 'AWS certified', detail: 'Data Engineer, Solutions Architect, Developer and AI engineering' },
 ];
 
 /** What I bring to a data organisation — the "capabilities" view recruiters and hiring managers scan for. */
@@ -128,15 +126,15 @@ export const experience: Role[] = [
     summary:
       'Lead the architecture, delivery and optimisation of enterprise-scale, cloud-native data platforms behind healthcare analytics and reporting.',
     highlights: [
-      { value: '80%', label: 'lower data latency' },
-      { value: '40%', label: 'faster analytics reporting' },
+      { value: '95%', label: 'lower data latency' },
+      { value: '60%', label: 'faster analytics reporting' },
       { value: '50%', label: 'better data accessibility' },
       { value: '20%', label: 'faster BI queries' },
     ],
     bullets: [
       'Architected dimensional and star-schema models with dbt, Python and Airflow, improving data accessibility for analytics and reporting teams by 50%.',
-      'Revamped legacy ETL into real-time processing with AWS DMS, Kinesis and Lambda, cutting data latency by 80%.',
-      'Established multi-layered data architectures on Lambda, Athena, RDS and Glue — 40% faster analytics reporting and stronger governance and compliance.',
+      'Revamped legacy ETL into real-time processing with AWS DMS, Kinesis and Lambda, cutting data latency by 95%.',
+      'Established multi-layered data architectures on Lambda, Athena, RDS and Glue — 60% faster analytics reporting and stronger governance and compliance.',
       'Designed and shipped event-based, real-time pipelines across many data domains, using the same reusable patterns for ingestion, retries and monitoring.',
       'Migrated legacy Ruby data pipelines to Python as part of the wider ETL modernisation, so they are testable, containerised and deployed through CI/CD.',
       'Reviewed AWS usage and rightsized data infrastructure to reduce cost without hurting reliability or performance.',
@@ -212,8 +210,10 @@ export type Certification = {
 };
 
 export const certifications: Certification[] = [
-  { name: 'AWS Certified Solutions Architect', issuer: 'Amazon Web Services', level: 'Associate', status: 'earned', why: 'Designing secure, resilient, cost-aware architectures' },
   { name: 'AWS Certified Data Engineer', issuer: 'Amazon Web Services', level: 'Associate', status: 'earned', why: 'Ingestion, transformation, storage and governance on AWS' },
+  { name: 'AWS Certified Solutions Architect', issuer: 'Amazon Web Services', level: 'Associate', status: 'earned', why: 'Designing secure, resilient, cost-aware architectures' },
+  { name: 'AWS Certified Developer', issuer: 'Amazon Web Services', level: 'Associate', status: 'earned', why: 'Building and deploying cloud-native applications and pipelines' },
+  { name: 'AWS AI Engineering Certification', issuer: 'Amazon Web Services', level: 'Certification', status: 'earned', why: 'Applying AI/ML services within data platforms' },
   { name: 'AWS Certified Solutions Architect', issuer: 'Amazon Web Services', level: 'Professional', status: 'roadmap', why: 'Multi-account, large-scale and migration architecture' },
   { name: 'dbt Analytics Engineering Certification', issuer: 'dbt Labs', level: 'Certification', status: 'roadmap', why: 'Formalising a core day-to-day tool' },
   { name: 'HashiCorp Certified: Terraform Associate', issuer: 'HashiCorp', level: 'Associate', status: 'roadmap', why: 'Infrastructure as code beyond CloudFormation' },
@@ -255,7 +255,7 @@ export const skills: SkillGroup[] = [
   {
     group: 'Cloud & platform',
     blurb: 'Infrastructure as code, containers and CI/CD.',
-    items: ['AWS (SA + Data Eng.)', 'CloudFormation', 'Terraform', 'Docker', 'Kubernetes', 'ECS Fargate', 'EC2', 'API Gateway', 'CloudFront', 'Route 53', 'IAM', 'CloudWatch', 'Jenkins', 'CodePipeline', 'Git / GitHub'],
+    items: ['AWS (4× certified)', 'CloudFormation', 'Terraform', 'Docker', 'Kubernetes', 'ECS Fargate', 'EC2', 'API Gateway', 'CloudFront', 'Route 53', 'IAM', 'CloudWatch', 'Jenkins', 'CodePipeline', 'Git / GitHub'],
   },
   {
     group: 'BI & analytics',

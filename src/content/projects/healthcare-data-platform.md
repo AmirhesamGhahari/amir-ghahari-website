@@ -8,7 +8,7 @@ featured: true
 order: 3
 stack: ["AWS Glue", "Kinesis", "Lambda", "S3", "Athena", "Redshift", "RDS", "dbt", "Airflow", "CloudWatch", "Power BI", "Tableau"]
 metrics:
-  - { label: "Faster analytics reporting", value: "40%" }
+  - { label: "Faster analytics reporting", value: "60%" }
   - { label: "Data accessibility", value: "+50%" }
   - { label: "Query execution time", value: "−20%" }
 ---
@@ -29,7 +29,7 @@ At TELUS Health, analytics and reporting depended on data spread across many sys
 
 | Area | Result |
 |---|---|
-| Analytics reporting speed | 40% faster |
+| Analytics reporting speed | 60% faster |
 | Data accessibility for analytics teams | +50% |
 | Query execution time | −20% |
 | Governance | Stronger controls and compliance posture |
