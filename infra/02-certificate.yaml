@@ -1,0 +1,29 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  amir-ghahari.ca - Stack 2/4: ACM certificate for CloudFront. MUST be deployed in us-east-1
+  (CloudFront only accepts certificates from that region, even when everything else is in ca-central-1).
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: amir-ghahari.ca
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+    Description: Hosted zone from the DNS stack (Route 53 is global, so it can live in any region).
+
+Resources:
+  Certificate:
+    Type: AWS::CertificateManager::Certificate
+    Properties:
+      DomainName: !Ref DomainName
+      SubjectAlternativeNames: [!Sub 'www.${DomainName}']
+      ValidationMethod: DNS
+      DomainValidationOptions:
+        - DomainName: !Ref DomainName
+          HostedZoneId: !Ref HostedZoneId
+        - DomainName: !Sub 'www.${DomainName}'
+          HostedZoneId: !Ref HostedZoneId
+
+Outputs:
+  CertificateArn:
+    Value: !Ref Certificate
