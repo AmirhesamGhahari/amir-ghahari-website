@@ -7,5 +7,5 @@ Static personal site. Astro 7 + Tailwind 4, dark terminal-inspired theme. No bac
 - Metrics on the site must trace to the CV or the project repos — never invent numbers.
 - Phone number is deliberately NOT published. Email is assembled in JS (see `Base.astro`).
 - Role titles in `experience` must match the CV; the hero headline is positioning only.
-- Infra: `infra/01-dns.yaml`, `02-site.yaml`, `03-cicd.yaml` (CloudFormation, us-east-1). Validate with `cfn-lint`.
+- Infra: `infra/01-dns.yaml`, `02-certificate.yaml` (us-east-1 only), `02-site.yaml` + `03-cicd.yaml` (ca-central-1), CloudFormation. Validate with `cfn-lint`.
 - Build: `npm run build` → `dist/`. `npm run dev` can fail inside iCloud Drive; use preview or a copy outside iCloud.

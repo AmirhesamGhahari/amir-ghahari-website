@@ -12,7 +12,7 @@ src/
   pages/                 ← /, /experience, /projects, /notes, /about, /contact, /resume, 404
   components/ layouts/ styles/
 public/                  ← favicon, og.png, profile photo, robots.txt
-infra/                   ← CloudFormation (01-dns, 02-site, 03-cicd) + deploy.sh
+infra/                   ← CloudFormation (01-dns, 02-certificate, 02-site, 03-cicd) + deploy.sh
 buildspec.yml            ← CodeBuild: build → s3 sync → CloudFront invalidation
 docs/DEPLOY.md           ← step-by-step AWS launch guide
 ```
@@ -45,7 +45,8 @@ See [docs/DEPLOY.md](docs/DEPLOY.md). Short version:
 
 ```bash
 ./infra/deploy.sh dns      # hosted zone → set the 4 nameservers at your registrar
-./infra/deploy.sh site     # bucket + certificate + CloudFront + records
+./infra/deploy.sh cert     # ACM certificate (us-east-1, CloudFront requirement)
+./infra/deploy.sh site     # bucket + CloudFront + records (ca-central-1)
 ./infra/deploy.sh publish  # first upload by hand
 GITHUB_REPO=<repo> ./infra/deploy.sh cicd   # then every push to main deploys itself
 ```

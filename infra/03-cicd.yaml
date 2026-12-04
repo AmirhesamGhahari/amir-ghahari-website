@@ -1,7 +1,7 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >-
-  amir-ghahari.ca - Stack 3/3: CI/CD. GitHub push -> CodePipeline -> CodeBuild (astro build) ->
-  S3 sync + CloudFront invalidation. Deploy in the same region as the site stack (us-east-1).
+  amir-ghahari.ca - Stack 4/4: CI/CD. GitHub push -> CodePipeline -> CodeBuild (astro build) ->
+  S3 sync + CloudFront invalidation. Deploy in the same region as the site stack (ca-central-1).
 
 Parameters:
   SiteStackName:

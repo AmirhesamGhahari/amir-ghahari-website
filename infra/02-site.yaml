@@ -1,8 +1,8 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Description: >-
-  amir-ghahari.ca - Stack 2/3: private S3 origin, ACM certificate, CloudFront (OAC, security headers,
-  directory-index function, www redirect) and Route 53 alias records. Must be deployed in us-east-1
-  (CloudFront certificates live there).
+  amir-ghahari.ca - Stack 3/4: private S3 origin, CloudFront (OAC, security headers,
+  directory-index function, www redirect) and Route 53 alias records. Deploy in ca-central-1;
+  the ACM certificate comes from the separate us-east-1 certificate stack.
 
 Parameters:
   DomainName:
@@ -11,6 +11,10 @@ Parameters:
   HostedZoneId:
     Type: AWS::Route53::HostedZone::Id
     Description: Hosted zone created by the DNS stack (output HostedZoneId).
+  CertificateArn:
+    Type: String
+    Description: ARN of the us-east-1 ACM certificate (output of the certificate stack).
+    AllowedPattern: '^arn:aws:acm:us-east-1:.*'
   BucketName:
     Type: String
     Default: amir-ghahari-ca-site
@@ -64,19 +68,6 @@ Resources:
             Resource: [!GetAtt SiteBucket.Arn, !Sub '${SiteBucket.Arn}/*']
             Condition:
               Bool: { aws:SecureTransport: 'false' }
-
-  # ------------------------------------------------------------ certificate
-  Certificate:
-    Type: AWS::CertificateManager::Certificate
-    Properties:
-      DomainName: !Ref DomainName
-      SubjectAlternativeNames: [!Sub 'www.${DomainName}']
-      ValidationMethod: DNS
-      DomainValidationOptions:
-        - DomainName: !Ref DomainName
-          HostedZoneId: !Ref HostedZoneId
-        - DomainName: !Sub 'www.${DomainName}'
-          HostedZoneId: !Ref HostedZoneId
 
   # --------------------------------------------------------------- edge logic
   OriginAccessControl:
@@ -149,7 +140,7 @@ Resources:
         IPV6Enabled: true
         PriceClass: PriceClass_100
         ViewerCertificate:
-          AcmCertificateArn: !Ref Certificate
+          AcmCertificateArn: !Ref CertificateArn
           SslSupportMethod: sni-only
           MinimumProtocolVersion: TLSv1.2_2021
         Origins:
